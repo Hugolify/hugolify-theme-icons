@@ -92,6 +92,7 @@ assets/css/icons.css (subset, fingerprinted in prod) ← one cached file, only u
 | `hugolify-theme-icons-simple-icons` | `assets/icons/brands/` | `brand:` | by the engine |
 | `hugolify-theme-icons-tabler` | `assets/icons/tabler/` | `tabler:` | by the site, if wanted |
 | `hugolify-theme-icons-bootstrap` | `assets/icons/bootstrap/` | `bootstrap:` | by the site, if wanted |
+| `hugolify-theme-icons-hugeicons` | `assets/icons/hugeicons/` | `hugeicons:` | by the site, if wanted |
 
 The engine resolves `set:name` to `assets/icons/<set>/<name>.svg`, so a new set
 needs **no engine change**: its module mounts its icons in its own folder.
@@ -344,7 +345,8 @@ can serve as the default set must resolve all of them. Lucide does natively;
 `hugolify-theme-icons-tabler` ships `play`, `pause` and `contact-round` as local
 aliases of its `player-play`, `player-pause` and `user-square-rounded`;
 `hugolify-theme-icons-bootstrap` ships `map-pin` and `contact-round` (and their
-`-fill`) as aliases of its `geo-alt` and `person-vcard`.
+`-fill`) as aliases of its `geo-alt` and `person-vcard`; Hugeicons draws all of
+them under these names, so `hugolify-theme-icons-hugeicons` ships no alias.
 
 ### Consuming-theme call sites
 
@@ -427,3 +429,11 @@ rendered the link simply shows its text label.
   `icons.set: bootstrap`, a site keeps content written with Bootstrap names (a v1
   site, before its content migration). Not for sites on hugolify-theme-bootstrap,
   which ships the Bootstrap Icons webfont and its own `.icon` class.
+- **Hugeicons** (`hugolify-theme-icons-hugeicons`, the free Stroke Rounded set) is a
+  copy, not an import: Go refuses `github.com/hugeicons/hugeicons` as a module, a
+  few of its file names hold characters a module may not have (`rubik's-cube.svg`,
+  `c++.svg`). The module's `scripts/sync.mjs` copies them to the outline sets'
+  conventions: `currentColor` for the hard-coded `#141B34`, and `stroke-width="2"`
+  for Hugeicons' 1.5, on every path rather than on the root. The rewrite above is
+  global, so `strokeWidth` and `solid:` apply to them as to Lucide. The upstream
+  commit is in the module's `upstream.json`.
